@@ -47,6 +47,8 @@ As variáveis foram selecionadas para representar o "estado de saúde" do invent
 
 Foram implementados e avaliados três algoritmos distintos para determinar a melhor solução para o problema. A avaliação focou na métrica **AUC-ROC**, ideal para distinguir classes em dados desbalanceados
 
+📄 **Acesse o Notebook com o Código Completo:** [AlgoritmoXGBoost.ipynb](./AlgoritmoXGBoost.ipynb)
+
 ### 1. XGBoost (Extreme Gradient Boosting)
 
 - **Características:** Algoritmo de _boosting_ que treina árvores de decisão sequencialmente, corrigindo os erros das anteriores. Utiliza regularização avançada para evitar _overfitting_
