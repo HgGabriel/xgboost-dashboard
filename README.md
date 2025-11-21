@@ -4,6 +4,8 @@ Este projeto apresenta uma aplicação web interativa para visualização e aná
 
 🔗 **Acesse o Dashboard Interativo:** [https://xgboost-dashboard.vercel.app/](https://xgboost-dashboard.vercel.app/)
 
+📄 **Acesse o Notebook com o Código Completo:** [AlgoritmoXGBoost.ipynb](./AlgoritmoXGBoost.ipynb)
+
 ## 👥 Integrantes do Grupo
 
 - **AUGUSTO DE BARROS ALMEIDA**
@@ -47,7 +49,6 @@ As variáveis foram selecionadas para representar o "estado de saúde" do invent
 
 Foram implementados e avaliados três algoritmos distintos para determinar a melhor solução para o problema. A avaliação focou na métrica **AUC-ROC**, ideal para distinguir classes em dados desbalanceados
 
-📄 **Acesse o Notebook com o Código Completo:** [AlgoritmoXGBoost.ipynb](./AlgoritmoXGBoost.ipynb)
 
 ### 1. XGBoost (Extreme Gradient Boosting)
 
