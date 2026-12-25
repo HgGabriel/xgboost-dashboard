@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { BookOpen, Code, Play, CheckCircle, BarChart2, Database, Activity, Cpu, AlertTriangle, Terminal, Briefcase, TrendingUp, Zap, AlertOctagon } from 'lucide-react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar, Legend } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar } from 'recharts';
 
 // --- Componentes de UI Reutilizáveis ---
 const Card = ({ children, className = "" }) => (
@@ -63,7 +63,7 @@ export default function XGBoostDashboard() {
   const [progress, setProgress] = useState(0);
   const [logs, setLogs] = useState([]);
   const [trainingData, setTrainingData] = useState([]);
-  const [showResults, setShowResults] = useState(false);
+  const [, setShowResults] = useState(false);
 
   // Simulação do Loop de Treinamento
   const startSimulation = () => {
