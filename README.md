@@ -72,15 +72,19 @@ Foram implementados e avaliados três algoritmos distintos para determinar a mel
 
 ## 📈 Resultados Obtidos
 
-A tabela abaixo resume a performance dos modelos nos dados de teste. O **XGBoost** foi selecionado como o algoritmo final por entregar a maior capacidade de discriminação (AUC) e melhor equilíbrio entre precisão e recall (F1-Score)
+Todos os modelos foram treinados e testados no mesmo recorte do notebook: amostra estratificada de 10% do dataset, com 135 mil itens de treino e 33,7 mil de teste (226 rupturas). O limiar de alerta de cada modelo foi escolhido numa validação separada do treino, nunca no teste.
 
-| Algoritmo     | AUC-ROC  | F1-Score | Tempo de Treinamento |
-| :------------ | :------- | :------- | :------------------- |
-| **XGBoost**   | **0.92** | **0.81** | Médio                |
-| LightGBM      | 0.89     | 0.78     | Baixo (Rápido)       |
-| Random Forest | 0.86     | 0.75     | Alto (Lento)         |
+| Algoritmo                              | AUC-ROC   | F1 (ruptura) | Rupturas pegas (de 226) |
+| :------------------------------------- | :-------- | :----------- | :---------------------- |
+| XGBoost do zero, primeira versão       | 0.890     | 0.01         | 1                       |
+| **XGBoost do zero, corrigido**         | **0.926** | **0.26**     | **90**                  |
+| XGBoost (biblioteca)                   | 0.941     | 0.27         | 83                      |
+| LightGBM                               | 0.931     | 0.24         | 74                      |
+| Random Forest                          | 0.929     | 0.20         | 61                      |
 
-_Nota: Métricas baseadas na análise comparativa padronizada do projeto._
+A acurácia ficou de fora porque engana: como menos de 1% dos itens entra em ruptura, dizer que nada vai faltar já acerta 99%.
+
+**Por que a primeira versão quase não pegava rupturas:** ela começava em 50% de probabilidade e usava λ = 1, então 20 árvores com taxa 0,1 só levavam a probabilidade até uns 34%, longe da taxa real de 0,7%. No limiar de 0,5, quase nada passava. A versão corrigida mantém as mesmas fórmulas do paper e muda três coisas: parte da taxa real (log-odds), dá peso 50 às rupturas no gradiente e na hessiana e usa 300 árvores com o limiar escolhido na validação.
 
 ### Fatores de Influência (Feature Importance)
 
